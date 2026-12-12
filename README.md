@@ -1,10 +1,15 @@
-# 缘之空 · 小米手环移植版
+# 缘之空 · 小米手环移植版（基础版）
 
-> 📦 **下载与更新**：[hezdaaa 的 gal 移植合集](https://github.com/hezdaaa/hezdaaa-gal-ports) · [Releases](https://github.com/hezdaaa/hezdaaa-gal-ports/releases)
+> 📦 [hezdaaa 的 gal 移植合集](https://github.com/hezdaaa/hezdaaa-gal-ports) · [下载 Releases](https://github.com/hezdaaa/hezdaaa-gal-ports/releases) · [通用移植指南](https://github.com/hezdaaa/hezdaaa-gal-ports/blob/main/移植指南.md)
 
-将《**缘之空**》（ヨスガノソラ）移植到 **小米手环**（快应用，336×480 竖屏）的非官方粉丝项目。
+## 版本
 
----
+| 版本 | 分支 | 说明 |
+|---|---|---|
+| **基础版** | `main`（当前） | 早期播放器：剧本、立绘、CG、存读档、设置；无流程图/后日谈/立绘鉴赏 |
+| **新版** | — | 暂无；后续可按合集的重制播放器重新移植 |
+
+通用移植方法、常见坑和新作 checklist 统一放在合集仓库的 [移植指南](https://github.com/hezdaaa/hezdaaa-gal-ports/blob/main/移植指南.md)，本仓库只保留本作品源码。
 
 ## 📊 数据
 
@@ -13,7 +18,6 @@
 | 包名 | `com.yzk.xbpro` |
 | 版本 | 1.0.1 |
 | 剧本 | 39,481 页 / 80 个分块 |
-| 播放器 | 基础版（无流程图 / 后日谈 / 立绘鉴赏） |
 | 预编译包 | 暂无（需自行编译） |
 
 ## ✨ 功能
@@ -33,19 +37,21 @@
 │   ├── manifest.json
 │   ├── common/          # 剧本分块、图片资源、公共模块
 │   └── pages/           # index / detail / settings / cgs / about
-├── sign/                # 本地签名证书（已 gitignore）
-└── dist/                # 本地编译产物（已 gitignore）
+├── package.json
+└── .gitignore
 ```
 
-## 🔨 编译
+`sign/`（签名证书）、`build/`、`dist/`、`node_modules/` 不入库。
+
+## 🔨 构建
 
 ```bash
 npm install
 npx aiot build      # 调试包
-npx aiot release    # 发布包（清空 dist/，旧包先备份）
+npx aiot release    # 发布包
 ```
 
-需要 Node.js 18+ 与 `aiot-toolkit`。签名证书放在 `sign/`，不要提交到公开仓库。
+需要 Node.js 18+ 与 `aiot-toolkit`；签名证书放到 `sign/`。
 
 ## 📥 下载
 
@@ -53,4 +59,4 @@ npx aiot release    # 发布包（清空 dist/，旧包先备份）
 
 ## ⚠️ 免责声明
 
-本项目为个人爱好者出于技术研究与学习目的制作的非官方移植，与原作制作公司/发行方无关。游戏剧本、角色、立绘、CG、背景等版权归原权利人所有；仓库内图片为手环分辨率/压缩后的测试资源，仅用于 UI 适配验证，禁止商业用途、公开传播与再分发获利。请确保已合法购买正版原作。若版权方认为内容侵权，请联系 **hezdaaa@gmail.com** / **307045479@qq.com**，作者会第一时间处理。
+个人学习/技术研究用途的非官方移植，与原作公司/发行方无关。游戏素材版权归原权利人所有；仓库内图片为手环分辨率/压缩后的测试资源，禁止商业用途、公开传播与再分发获利。请确保已合法购买正版原作。侵权请联系 **hezdaaa@gmail.com** / **307045479@qq.com**，作者会第一时间处理。
